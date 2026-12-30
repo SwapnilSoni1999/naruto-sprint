@@ -23,6 +23,8 @@ Skip the install if dependencies are already present. For the production build, 
 
 ## Timing and rendering
 
+The loading screen tracks the fonts, chapter portraits, video metadata, first decoded frame and first rendered scene. The film waits on its opening frame during the reveal. Playback can begin while the rest of the loop downloads. Reduced motion skips the animated reveal.
+
 The desktop and portrait videos are each a continuous 32-second loop. React reads presented video times to drive titles and chapter progress. Native playback runs at 1× until a visitor selects a destination. The spare video seeks to an entry keyframe and prepares a decoded frame while the current player keeps moving. Three.js blends both textures through a radial wave. Playback reaches 2.8×, switches at about 640 ms, settles briefly at 0.82× and recovers at 1.6 seconds. Network buffering can add preparation time.
 
 | Chapter | Start | Forms |
@@ -61,7 +63,7 @@ The adapter targets the Orbit version named in the handoff. Review the substitut
 
 ## Checks
 
-- Run `npm.cmd test` for a production build and a local Chrome test. Playwright uses the installed Google Chrome.
+- Run `npm.cmd test` for a production build and local Chrome tests covering startup, playback and navigation. To check the loader alone after building, run `node tools/loader.mjs`. Playwright uses the installed Google Chrome.
 - Run `node tools/camera.mjs` after building to measure camera movement and check recentering, fixed controls, touch, viewport rotation and reduced motion.
 - For Firefox, WebKit, all twelve directed changes in Chrome, and the full automatic loop, run the following after a production build.
 

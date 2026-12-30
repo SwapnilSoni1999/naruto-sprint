@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { gsap } from 'gsap'
 import { chapters, wrap } from './story'
 import { Journey, initial, type Bookmark } from './playback'
+import { useStartup } from './startup'
 import { Brush, Emblem, Icon, Mark } from './Art'
 import '@fontsource/archivo-black/latin.css'
 import '@fontsource-variable/manrope'
@@ -266,13 +267,6 @@ function App() {
     return !!ctx
   })
   const [full, setFull] = useState(!!document.fullscreenElement)
-  const [intro, setIntro] = useState(() => {
-    try {
-      return !sessionStorage.getItem('visited')
-    } catch {
-      return true
-    }
-  })
   const tall = useMedia(tallLayout)
   const reduced = useMedia(reduceMotion)
   const finger = useRef<[number, number] | null>(null)
@@ -288,21 +282,15 @@ function App() {
       controller.destroy()
     }
   }, [tall, reduced])
-  useLayoutEffect(() => engine?.block(panel !== null), [engine, panel])
-  useEffect(() => {
-    if (!view.ready) return
-    try {
-      sessionStorage.setItem('visited', 'yes')
-    } catch {
-      /* Storage is optional. */
-    }
-    const timer = setTimeout(() => setIntro(false), 950)
-    return () => clearTimeout(timer)
-  }, [view.ready])
+  const loading = useStartup(engine, gl, reduced)
+  useLayoutEffect(
+    () => engine?.block(panel !== null || (loading && view.ready)),
+    [engine, panel, loading, view.ready],
+  )
   useEffect(() => {
     const change = () => setFull(!!document.fullscreenElement)
     const key = (e: KeyboardEvent) => {
-      if (panel !== null || !engine || e.altKey || e.ctrlKey || e.metaKey) return
+      if (loading || panel !== null || !engine || e.altKey || e.ctrlKey || e.metaKey) return
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault()
         engine.select(engine.target + (e.key === 'ArrowRight' ? 1 : -1))
@@ -317,7 +305,7 @@ function App() {
       document.removeEventListener('fullscreenchange', change)
       window.removeEventListener('keydown', key)
     }
-  }, [panel, engine])
+  }, [panel, engine, loading])
   function go(index: number) {
     setPanel(null)
     engine?.select(index)
@@ -415,7 +403,9 @@ function App() {
           </button>
         </div>
       </header>
-      <Title key={id} id={id} hide={view.hide} open={() => setPanel(id)} reduced={reduced} />
+      {!loading && (
+        <Title key={id} id={id} hide={view.hide} open={() => setPanel(id)} reduced={reduced} />
+      )}
       <footer>
         <div className="arrows">
           {arrow(-1)}
@@ -455,13 +445,6 @@ function App() {
           </div>
         </div>
       </footer>
-      {intro && !reduced && (
-        <div className={'intro' + (view.ready || view.paused ? ' done' : '')} aria-hidden>
-          <div>
-            <Mark />
-          </div>
-        </div>
-      )}
       {panel !== null && (
         <Overlay
           key={panel}

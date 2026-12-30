@@ -103,8 +103,7 @@ main[data-side='right'] {
 .scene > *,
 .grade,
 .scene:after,
-.grade:after,
-.intro {
+.grade:after {
   position: absolute;
   inset: 0;
   height: 100%;
@@ -498,49 +497,6 @@ footer {
   from {
     opacity: 0;
     transform: translateY(8px);
-  }
-}
-.intro {
-  display: grid;
-  place-items: center;
-  background: #110f18;
-  z-index: 4;
-  pointer-events: none;
-}
-.intro > div {
-  display: grid;
-  place-items: center;
-  width: 74px;
-  height: 74px;
-  border-radius: 50%;
-  box-shadow: 0 0 50px #ff85342e;
-  color: #ff8338;
-}
-.intro > div:before {
-  content: '';
-  position: absolute;
-  width: 74px;
-  height: 74px;
-  border-radius: 50%;
-  border-top: 2px solid #ff8534;
-  animation: spin 1s linear infinite;
-}
-.intro svg {
-  width: 50%;
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.intro.done {
-  animation: open 0.72s cubic-bezier(0.57, 0, 0.19, 1) forwards;
-}
-@keyframes open {
-  to {
-    transform: scale(2.6);
-    opacity: 0;
-    filter: blur(6px);
   }
 }
 @media (hover: hover) {

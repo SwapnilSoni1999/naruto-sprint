@@ -4,7 +4,7 @@
   "license": "SEE LICENSE IN LICENSE",
   "description": "Naruto cinematic fan journey",
   "scripts": {
-    "test": "npm run build && node tools/check.mjs",
+    "test": "npm run build && node tools/loader.mjs && node tools/check.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "postbuild": "node -e \"require('node:fs').copyFileSync('LICENSE', 'dist/LICENSE.txt')\"",

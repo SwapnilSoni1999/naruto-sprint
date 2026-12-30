@@ -138,7 +138,12 @@ function Composite({ engine, aim, lost }: CinemaProps) {
   }, [gl, lost])
   const stats = useRef({ slow: 0, frames: 0 })
   const resources = useMemo(() => {
-    const textures = engine.players.map((p) => new VideoTexture(p))
+    const textures = engine.players.map((p) => {
+      const texture = new VideoTexture(p)
+      // The opening frame may already be paused for the loader's handoff.
+      if (p.readyState >= 2) texture.needsUpdate = true
+      return texture
+    })
     const seeds = Float32Array.from({ length: 180 * 3 }, () => Math.random())
     const uniforms = {
       outgoing: { value: textures[0] },
@@ -216,7 +221,13 @@ function Composite({ engine, aim, lost }: CinemaProps) {
   })
   return (
     <>
-      <mesh frustumCulled={false} material={resources.film}>
+      <mesh
+        frustumCulled={false}
+        material={resources.film}
+        onAfterRender={() => {
+          engine.presented = true
+        }}
+      >
         <planeGeometry args={[2, 2]} />
       </mesh>
       <points frustumCulled={false} material={resources.motes}>

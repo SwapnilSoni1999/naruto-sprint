@@ -34,6 +34,7 @@ export class Journey {
   elapsed = 0
   tint = 0
   blocked = false
+  presented = false
   private last = 0
   private frame = 0
   private disposed = false

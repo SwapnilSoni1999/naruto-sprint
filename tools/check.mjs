@@ -30,7 +30,8 @@ async function verify(name) {
       )
     const screenshot = (label) =>
       page.screenshot({ path: '.work/' + name + '-' + label + '.jpg', quality: 88 })
-    await wait(1700)
+    await page.waitForSelector('.intro', { state: 'detached' })
+    await wait(900)
     await screenshot('open')
     const playing = await active()
     console.log(name, 'media time', playing, 'WebGL', !!(await page.locator('canvas').count()))

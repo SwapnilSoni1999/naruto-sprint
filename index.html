@@ -6,10 +6,51 @@
     <meta name="theme-color" content="#161422" />
     <meta name="description" content="Run through Naruto Uzumaki’s story, from a childhood dream to the Seventh Hokage. An unofficial interactive fan film in four chapters." />
     <link rel="icon" href="./leaf.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/loader.css" />
     <title>Naruto — The Will of Fire</title>
   </head>
   <body style="margin:0;background:#161422">
-    <div id="root"></div>
+    <div class="intro" role="progressbar" aria-label="Loading Naruto — The Will of Fire" aria-valuenow="0">
+      <svg class="hills" viewBox="0 0 1440 385" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#291d29" d="M0 20 97 66 128 58 203 99 245 106 380 167 422 163 493 193 580 221 681 214 732 224 814 202 891 210 1011 178 1048 182 1145 131 1215 117 1308 61 1340 65 1440 11V385H0Z"/>
+        <path fill="#1a1722" d="M0 68 88 82 195 137 308 163 411 208 560 234 626 266 711 273 862 230 946 224 1148 178 1249 153 1335 105 1440 100V385H0Z"/>
+        <path fill="#100f18" d="M0 120 91 181 138 190 245 250 413 268 500 310 738 318 828 305 990 254 1140 231 1247 199 1337 196 1440 153V385H0Z"/>
+      </svg>
+      <svg class="gate" viewBox="0 0 220 196" fill="currentColor" aria-hidden="true">
+        <path d="M0 10Q110 32 220 10L212 24Q110 44 8 24ZM16 29Q110 43 204 29L202 38Q110 52 18 38ZM21 61H199V70H21ZM102 40H118V63H102ZM52 39H67L59 182H39ZM153 39H168L181 182H161Z"/>
+        <path d="M36 163H62V190H36ZM158 163H184V190H158Z"/>
+      </svg>
+      <div class="embers" aria-hidden="true"></div>
+      <div class="loading-art" aria-hidden="true">
+        <svg class="seal-art" viewBox="-120 -120 240 240" fill="none">
+          <defs>
+            <linearGradient id="flame" x2=".85" y2="1">
+              <stop stop-color="#ff4919"/><stop offset=".44" stop-color="#ffad42"/>
+              <stop offset=".76" stop-color="#ff6327"/><stop offset="1" stop-color="#ae2713"/>
+            </linearGradient>
+          </defs>
+          <circle r="109" stroke="#ff8c4a" stroke-opacity=".42" stroke-dasharray="1 6.134" stroke-width="4"/>
+          <circle r="102" stroke="#ff8c4a" stroke-opacity=".22"/>
+          <g class="ink">
+            <path fill="url(#flame)" d="M67-64C13-111-70-76-77-11C-85 47-31 92 20 76C48 68 71 42 72 17C78 30 71 47 64 57L74 47C68 59 58 68 48 75L65 65C40 91 0 98-34 83C-81 63-109 10-85-44C-58-102 27-114 67-64Z"/>
+            <path stroke="#ff9839" stroke-width="2" d="M-91-16C-75-115 72-122 90-10M-64 65C1 131 116 57 80-30"/>
+            <path stroke="#ffb76b" d="M-72 7C-80-61-2-95 48-69M-91-33C-122 53 10 149 83 41"/>
+            <path fill="#ff7030" d="M-44-87C20-124 110-64 85 7C90-71 16-110-44-87M66-32C95 10 63 65 21 69C61 57 84 7 66-32"/>
+          </g>
+          <g class="orbit-flare" fill="#fff0bc">
+            <circle cx="102" r="3.2"/><circle cx="-102" r="2"/>
+            <path d="M83 0 101-1 102-7 103-1 117 0 103 1 102 7 101 1Z"/>
+          </g>
+          <path transform="translate(-53 -45) scale(2.1)" stroke="#fff5da" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"
+            d="M47 3 35.5 12.5M35.5 12.5C26 8 18 12 14 20L4.5 37 21 35.6C31 42 44 34 42 23.5 40 13 27 14 24.5 21c-2 5.7 4 9.8 8 6.4 1.9-1.7 1.3-4.2-.5-4.9"/>
+        </svg>
+        <div class="loading-name">Naruto</div>
+        <div class="loading-subtitle">The Will of Fire</div>
+        <div class="loading-meter"><div></div></div>
+        <div class="loading-label"><span>Loading journey</span><span class="loading-value">0%</span></div>
+      </div>
+    </div>
+    <div id="root" inert></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
