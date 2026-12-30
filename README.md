@@ -73,6 +73,12 @@ node tools/check.mjs --all --auto
 
 - Run `..\production\.venv\Scripts\python.exe tools/verify.py` to decode all three videos, check 60 Hz timestamps and report flat frames, duplicate frames, abrupt changes and loop continuity.
 
+## License
+
+This project uses a [source-available license](LICENSE) adapted from [MIT Minus](https://github.com/CTanNH/mit-minus/tree/d37f64a8af74de0512d5f2cef8948cff25653b74). It excludes current and future AI companies from all licensed uses, subject to the limited repository hosting exception. Everyone is prohibited from using the work for AI or machine learning training, fine-tuning, distillation, model evaluation, or training data collection.
+
+The license covers the rights the project holder can grant. Third-party materials retain their own terms. See the [third-party notices](public/licenses/) and credits below. The production build includes the project license at `LICENSE.txt`.
+
 ## Credits
 
 Unofficial fan project using the supplied character assets and Orbit animation. Motion from the Carnegie Mellon Motion Capture Database, takes 102_10, 127_07 and 127_08, funded by NSF EIA-0196217. BVH conversion by Bruce Hahne. Fonts are Archivo Black, Manrope and Noto Sans JP via Fontsource. Earshot was a visual reference. Its footage is excluded from the build.

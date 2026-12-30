@@ -1,11 +1,13 @@
 {
   "name": "will-of-fire",
   "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSE",
   "description": "Naruto cinematic fan journey",
   "scripts": {
     "test": "npm run build && node tools/check.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "postbuild": "node -e \"require('node:fs').copyFileSync('LICENSE', 'dist/LICENSE.txt')\"",
     "preview": "vite preview",
     "format": "prettier --write src tools/check.mjs vite.config.ts"
   },
