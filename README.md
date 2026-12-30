@@ -13,6 +13,12 @@ npm.cmd run dev
 
 Skip the install if dependencies are already present. For the production build, run `npm.cmd run build` then `npm.cmd run preview`. Serve the entire `dist` directory over HTTP. Keep the media paths intact and enable byte range requests so the second player can seek quickly. No server-side app or external API is required.
 
+## Production deployment
+
+Pushes to `main` run [Deploy website](.github/workflows/deploy.yml) on the dedicated `naruto-sprint` runner. The server checks the workflow path and branch before accepting a job. Keep pull request jobs on separate runners.
+
+The workflow builds with Node.js 24 and switches Nginx to the new release on [naruto.10xdev.me](https://naruto.10xdev.me). It restores the previous release if the HTTPS homepage or video range checks fail. The server retains the five latest automatic releases. To retry a failed deployment, rerun the workflow for the latest commit on `main`.
+
 ## Controls
 
 - Move the mouse to lean the camera slightly. The UI stays anchored and the original framing returns when the cursor leaves. Touch and reduced motion skip this effect.
