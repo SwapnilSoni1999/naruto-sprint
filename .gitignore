@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.work/
+__pycache__/
+*.tsbuildinfo
+*.log
+
+# Blender scenes and numbered backup copies
+*.blend
+*.blend[0-9]*
+*.blend@
+
+# Local environment
+.env
+.env.*
+!.env.example
