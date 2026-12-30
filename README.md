@@ -81,4 +81,6 @@ The license covers the rights the project holder can grant. Third-party material
 
 ## Credits
 
+The original idea for Naruto Sprint came from [@wh0th3h3llam1](https://github.com/wh0th3h3llam1).
+
 Unofficial fan project using the supplied character assets and Orbit animation. Motion from the Carnegie Mellon Motion Capture Database, takes 102_10, 127_07 and 127_08, funded by NSF EIA-0196217. BVH conversion by Bruce Hahne. Fonts are Archivo Black, Manrope and Noto Sans JP via Fontsource. Earshot was a visual reference. Its footage is excluded from the build.
