@@ -196,6 +196,22 @@ async function verify(name) {
         }
       })
       await page.reload()
+      // Sample the portrait entrance. A final screenshot misses a late sideways slide.
+      const position = await page.locator('.headline .cta').evaluate(async (button) => {
+        const start = performance.now()
+        const ring = document.querySelector('.seal[aria-current] svg')
+        let drift = 0
+        let clearance = Infinity
+        do {
+          await new Promise(requestAnimationFrame)
+          const rect = button.getBoundingClientRect()
+          drift = Math.max(drift, Math.abs(rect.left + rect.width / 2 - innerWidth / 2))
+          clearance = Math.min(clearance, ring.getBoundingClientRect().top - rect.bottom)
+        } while (performance.now() - start < 900)
+        return { drift, clearance }
+      })
+      assert.ok(position.drift < 1, 'Explore chapter moved off center during its entrance')
+      assert.ok(position.clearance > 10, 'Explore chapter crowded the chapter controls')
       await page.getByLabel('Resume auto run').click()
       await wait(850)
       assert.ok((await active()) > 0)

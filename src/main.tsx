@@ -231,11 +231,13 @@ function Title({
   hide,
   open,
   reduced,
+  tall,
 }: {
   id: number
   hide: boolean
   open: () => void
   reduced: boolean
+  tall: boolean
 }) {
   const c = chapters[id]
   const ref = useRef<HTMLElement>(null)
@@ -244,9 +246,9 @@ function Title({
     const motion = gsap.context(() => {
       if (reduced) return
       gsap.from(node.children, {
-        duration: 0.59,
+        duration: tall ? 0.46 : 0.59,
         delay: 0.04,
-        x: id % 2 ? 30 : -30,
+        ...(tall ? { y: 10 } : { x: id % 2 ? 30 : -30 }),
         opacity: 0,
         ease: 'power3.out',
         stagger: 0.054,
@@ -261,7 +263,7 @@ function Title({
       })
     }, node)
     return () => motion.revert()
-  }, [id, reduced])
+  }, [id, reduced, tall])
   return (
     <section className={'headline' + (hide ? ' hidden' : '')} ref={ref} inert={hide}>
       <div className="chapter-tag">
@@ -278,12 +280,15 @@ function Title({
         </span>
       </h1>
       <p className="description">{c.copy}</p>
-      <button className="cta" onClick={open}>
-        Explore chapter
-        <span>
-          <Icon name="arrow" />
-        </span>
-      </button>
+      {/* Animate the wrapper so the button's press transition stays independent. */}
+      <div>
+        <button className="cta" onClick={open}>
+          Explore chapter
+          <span>
+            <Icon name="arrow" />
+          </span>
+        </button>
+      </div>
     </section>
   )
 }
@@ -465,7 +470,14 @@ function App() {
         </aside>
       )}
       {!loading && (
-        <Title key={id} id={id} hide={view.hide} open={() => setPanel(id)} reduced={reduced} />
+        <Title
+          key={id}
+          id={id}
+          hide={view.hide}
+          open={() => setPanel(id)}
+          reduced={reduced}
+          tall={tall}
+        />
       )}
       <footer>
         <div className="arrows">
