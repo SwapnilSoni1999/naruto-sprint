@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://naruto.10xdev.me/sitemap.xml

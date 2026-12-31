@@ -26,5 +26,7 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run build
+        env:
+          VITE_GTM_CONTAINER_ID: ${{ secrets.VITE_GTM_CONTAINER_ID }}
       - name: Publish and verify HTTPS playback
         run: bash tools/deploy.sh

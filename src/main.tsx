@@ -1,10 +1,20 @@
-import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import {
+  Component,
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { gsap } from 'gsap'
 import { chapters, wrap } from './story'
 import { Journey, initial, type Bookmark } from './playback'
 import { useStartup } from './startup'
+import { analyticsAvailable, trackChapter, useAnalytics } from './analytics'
 import { Brush, Emblem, Icon, Mark } from './Art'
 import '@fontsource/archivo-black/latin.css'
 import '@fontsource-variable/manrope'
@@ -87,12 +97,14 @@ function Overlay({
   close,
   go,
   open,
+  manageAnalytics,
 }: {
   panel: Panel
   active: number
   close: () => void
   go: (id: number) => void
   open: (panel: Panel) => void
+  manageAnalytics: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const chapter = typeof panel === 'number' ? chapters[panel] : null
@@ -189,6 +201,11 @@ function Overlay({
           </>
         )}
         <p className="credit">An unofficial Naruto fan project · Motion from CMU Graphics Lab</p>
+        {analyticsAvailable && !chapter && (
+          <button className="analytics-settings" onClick={manageAnalytics}>
+            Analytics settings
+          </button>
+        )}
       </div>
     </dialog>
   )
@@ -283,6 +300,20 @@ function App() {
     }
   }, [tall, reduced])
   const loading = useStartup(engine, gl, reduced)
+  const analytics = useAnalytics()
+  const go = useCallback(
+    (index: number) => {
+      setPanel(null)
+      const target = wrap(index)
+      if (!engine || target === engine.target) return
+      engine.select(target)
+      trackChapter('select_content', target)
+    },
+    [engine],
+  )
+  useEffect(() => {
+    if (typeof panel === 'number') trackChapter('chapter_open', panel)
+  }, [panel])
   useLayoutEffect(
     () => engine?.block(panel !== null || (loading && view.ready)),
     [engine, panel, loading, view.ready],
@@ -293,7 +324,7 @@ function App() {
       if (loading || panel !== null || !engine || e.altKey || e.ctrlKey || e.metaKey) return
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault()
-        engine.select(engine.target + (e.key === 'ArrowRight' ? 1 : -1))
+        go(engine.target + (e.key === 'ArrowRight' ? 1 : -1))
       } else if (e.code === 'Space' && !(e.target instanceof HTMLButtonElement)) {
         e.preventDefault()
         if (!e.repeat) engine.toggle()
@@ -305,11 +336,7 @@ function App() {
       document.removeEventListener('fullscreenchange', change)
       window.removeEventListener('keydown', key)
     }
-  }, [panel, engine, loading])
-  function go(index: number) {
-    setPanel(null)
-    engine?.select(index)
-  }
+  }, [panel, engine, loading, go])
   function move(dir: number) {
     go((engine?.target ?? id) + dir)
   }
@@ -403,6 +430,24 @@ function App() {
           </button>
         </div>
       </header>
+      {!loading && panel === null && analytics.showPrompt && (
+        <aside
+          className="analytics-choice"
+          aria-label="Analytics preferences"
+          onTouchStart={(e) => e.stopPropagation()}
+        >
+          <p>Allow Google Analytics cookies to measure visits and chapter choices?</p>
+          <button
+            aria-pressed={analytics.choice === 'decline'}
+            onClick={() => analytics.choose('decline')}
+          >
+            Decline
+          </button>
+          <button aria-pressed={analytics.choice === 'allow'} onClick={() => analytics.choose('allow')}>
+            Allow
+          </button>
+        </aside>
+      )}
       {!loading && (
         <Title key={id} id={id} hide={view.hide} open={() => setPanel(id)} reduced={reduced} />
       )}
@@ -447,12 +492,16 @@ function App() {
       </footer>
       {panel !== null && (
         <Overlay
-          key={panel}
+          key={'panel-' + panel}
           panel={panel}
           active={id}
           close={() => setPanel(null)}
           open={setPanel}
           go={go}
+          manageAnalytics={() => {
+            setPanel(null)
+            analytics.manage()
+          }}
         />
       )}
     </main>

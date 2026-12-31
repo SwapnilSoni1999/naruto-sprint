@@ -1,3 +1,32 @@
+.film-fallback {
+  display: grid;
+  align-content: center;
+  gap: clamp(0.85rem, 2.2vh, 1.25rem);
+  width: min(90%, 840px);
+  height: auto;
+  min-height: 100dvh;
+  margin: auto;
+  padding: 3vh 0;
+  background: none;
+  text-align: center;
+  text-wrap: balance;
+}
+.film-fallback h1 {
+  font-size: clamp(1rem, 5.65vw, 2.65rem);
+  line-height: 1.05;
+  white-space: normal;
+  letter-spacing: -0.05em;
+}
+.film-fallback p {
+  max-width: 60ch;
+  margin: auto;
+  line-height: 1.6;
+}
+.film-fallback video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #100f18;
+}
 .intro {
   --amount: 0;
   position: fixed;

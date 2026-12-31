@@ -9,10 +9,41 @@ const address = host.resolvedUrls.local[0]
 const testAll = process.argv.includes('--all')
 const testAuto = process.argv.includes('--auto')
 
+// Link previews and the native film player must work before React runs.
+async function verifyStaticPage(browser) {
+  const page = await browser.newPage({ javaScriptEnabled: false })
+  page.setDefaultTimeout(5000)
+  await page.goto(address)
+  const site = 'https://naruto.10xdev.me/'
+  const meta = (key) =>
+    page.locator(`head meta:is([name="${key}"], [property="${key}"])`).getAttribute('content')
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), site)
+  assert.equal(await meta('og:url'), site)
+  assert.equal(await meta('twitter:card'), 'summary_large_image')
+  const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())
+  assert.equal(schema.url, site)
+  const image = await meta('og:image')
+  assert.ok(image.startsWith(site))
+  assert.equal(await meta('twitter:image'), image)
+  assert.equal(schema.mainEntity.thumbnailUrl, image)
+  const poster = await page.request.get(image.replace(site, address))
+  assert.ok(poster.ok())
+  assert.equal(poster.headers()['content-type'], await meta('og:image:type'))
+  const robots = await page.request.get(address + 'robots.txt')
+  const sitemap = await page.request.get(address + 'sitemap.xml')
+  assert.ok((await robots.text()).includes(site + 'sitemap.xml'))
+  assert.ok((await sitemap.text()).includes(`<loc>${site}</loc>`))
+  assert.ok(await page.locator('.intro').isHidden())
+  assert.ok(await page.locator('video[controls]').isVisible())
+  await page.close()
+  console.log('Static metadata, preview image, sitemap and native player passed')
+}
+
 async function verify(name) {
   const driver = { chrome: chromium, firefox, webkit }[name]
   const browser = await driver.launch(name === 'chrome' ? { channel: 'chrome' } : {})
   try {
+    if (name === 'chrome') await verifyStaticPage(browser)
     const errors = []
     const page = await browser.newPage({ viewport: { width: 1280, height: 768 } })
     page.setDefaultTimeout(6000)

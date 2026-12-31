@@ -19,6 +19,16 @@ Pushes to `main` run [Deploy website](.github/workflows/deploy.yml) on the dedic
 
 The workflow builds with Node.js 24 and switches Nginx to the new release on [naruto.10xdev.me](https://naruto.10xdev.me). It restores the previous release if the HTTPS homepage or video range checks fail. The server retains the five latest automatic releases. To retry a failed deployment, rerun the workflow for the latest commit on `main`.
 
+## Google Analytics
+
+Set the repository's [Actions secret](https://github.com/SwapnilSoni1999/naruto-sprint/settings/secrets/actions) named `VITE_GTM_CONTAINER_ID` to the container ID from the Google tag snippet. Use just the ID starting with `GTM-`. The deployment workflow supplies it to Vite during the build. Rebuild and deploy after changing the secret.
+
+For local builds, use the same variable in the ignored `.env.local` file. Vite includes this public identifier in the browser bundle. Keep credentials and API secrets out of all `VITE_` variables.
+
+The site only loads the container on `https://naruto.10xdev.me` after a visitor selects Allow. The tag stays off if the variable is absent. Visitors can change their choice in Chapters → Analytics settings. Withdrawing consent clears the site's analytics cookies and reloads the page.
+
+The container sends the initial page view. The app sends `select_content` for manual chapter changes and `chapter_open` when visitors open the chapter reader. Both events use the chapter title as `item_id`. Automatic transitions do not send chapter events. To verify a deployment, opt in on the live site, select and open a chapter, then check Reports → Realtime in Google Analytics.
+
 ## Controls
 
 - Move the mouse to lean the camera slightly. The UI stays anchored and the original framing returns when the cursor leaves. Touch and reduced motion skip this effect.
