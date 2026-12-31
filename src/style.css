@@ -46,11 +46,13 @@ button {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-button:focus-visible {
+button:focus-visible,
+.repo-link:focus-visible {
   outline: 3px solid white;
   outline-offset: 5px;
 }
 button,
+.repo-link,
 nav,
 .arrows,
 .seals,
@@ -62,7 +64,8 @@ nav,
   align-items: center;
   justify-content: center;
 }
-button {
+button,
+.repo-link {
   transition:
     transform 0.23s,
     color 0.24s,
@@ -187,16 +190,25 @@ nav {
   padding: 4px;
   gap: 2px;
 }
-nav button,
+nav :is(button, .repo-link),
 .run {
   font-size: clamp(13px, 0.94vw, 18px);
   font-weight: 750;
   letter-spacing: -0.015em;
 }
-nav button {
+nav :is(button, .repo-link) {
   height: calc(var(--control) - 8px);
   padding: 0 1.65em;
   border-radius: 60px;
+}
+.repo-link {
+  color: inherit;
+  text-decoration: none;
+  gap: 0.4em;
+}
+nav .repo-link svg {
+  width: 1.1em;
+  height: 1.1em;
 }
 nav .active {
   background: white;
@@ -564,6 +576,7 @@ footer {
 }
 @media (hover: hover) {
   nav button:not(.active):hover,
+  nav .repo-link:hover,
   .round:hover,
   .run:hover {
     background: #ffffff38;
@@ -690,7 +703,7 @@ article p {
   margin-top: 28px;
 }
 .chapter-list button,
-.menu-list button {
+.menu-list :is(button, .repo-link) {
   width: 100%;
   padding: 16px 5px;
   border-top: 1px solid #ffffff27;
@@ -716,10 +729,11 @@ article p {
   color: #c3bbcf;
   letter-spacing: 0;
 }
-.panel button:not(.cta):hover {
+.panel button:not(.cta):hover,
+.panel .repo-link:hover {
   color: #ff9958;
 }
-.panel button:not(.close) > svg {
+.panel :is(button:not(.close), .repo-link) > svg {
   margin-left: auto;
 }
 .close > svg {

@@ -90,6 +90,20 @@ function useMouseLook(engine: Journey | undefined, native: boolean, enabled: boo
   return aim.current
 }
 
+function RepositoryLink() {
+  return (
+    <a
+      className="repo-link"
+      href="https://github.com/SwapnilSoni1999/naruto-sprint"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="View Naruto Sprint on GitHub (opens in a new tab)"
+    >
+      GitHub <Icon name="arrow" />
+    </a>
+  )
+}
+
 type Panel = 'chapters' | 'menu' | number
 function Overlay({
   panel,
@@ -197,6 +211,7 @@ function Overlay({
               <button onClick={() => open(3)}>
                 Legacy <Icon name="arrow" />
               </button>
+              <RepositoryLink />
             </div>
           </>
         )}
@@ -404,6 +419,7 @@ function App() {
           </button>
           <button onClick={() => setPanel('chapters')}>Chapters</button>
           <button onClick={() => setPanel(3)}>Legacy</button>
+          <RepositoryLink />
         </nav>
         <div className="actions">
           {!view.still && (

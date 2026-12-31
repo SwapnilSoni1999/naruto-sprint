@@ -53,6 +53,13 @@ async function verify(name) {
     })
     await page.goto(address)
     const wait = (ms) => page.waitForTimeout(ms)
+    const checkRepositoryLink = async () => {
+      const link = page.getByRole('link', { name: /GitHub/ })
+      assert.ok(await link.isVisible())
+      assert.equal(await link.getAttribute('href'), 'https://github.com/SwapnilSoni1999/naruto-sprint')
+      assert.equal(await link.getAttribute('target'), '_blank')
+      assert.match(await link.getAttribute('rel'), /\bnoopener\b/)
+    }
     const seal = (i) => page.locator('.seal').nth(i)
     const chapter = (i) => page.waitForSelector('main[data-chapter="' + i + '"]')
     const active = () =>
@@ -62,6 +69,7 @@ async function verify(name) {
     const screenshot = (label) =>
       page.screenshot({ path: '.work/' + name + '-' + label + '.jpg', quality: 88 })
     await page.waitForSelector('.intro', { state: 'detached' })
+    await checkRepositoryLink()
     await wait(900)
     await screenshot('open')
     const playing = await active()
@@ -147,6 +155,7 @@ async function verify(name) {
     await screenshot('tall')
     assert.ok((await active()) >= beforePortrait)
     await page.locator('.menu').click()
+    await checkRepositoryLink()
     await page.getByText('Chapters', { exact: true }).last().click()
     await page.locator('.chapter-list button').first().click()
     await chapter(0)
